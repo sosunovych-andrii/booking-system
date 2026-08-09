@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}{{ room.name }}{% endblock %}
+
+{% block content %}
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'booking:room_list' %}">Rooms</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ room.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h1 class="h3 mb-1">{{ room.name }}</h1>
+                    <p class="text-body-secondary mb-0">
+                        {{ room.room_type.name|default:"Uncategorized" }}
+                    </p>
+                </div>
+                {% if room.is_available %}
+                    <span class="badge text-bg-success">Available</span>
+                {% else %}
+                    <span class="badge text-bg-danger">Unavailable</span>
+                {% endif %}
+            </div>
+
+            <p>{{ room.description|linebreaksbr }}</p>
+
+            <dl class="row mb-4">
+                <dt class="col-sm-3">Capacity</dt>
+                <dd class="col-sm-9">{{ room.capacity }} guest{{ room.capacity|pluralize }}</dd>
+
+                <dt class="col-sm-3">Price</dt>
+                <dd class="col-sm-9">${{ room.price }} per night</dd>
+
+                {% if room.room_type.description %}
+                    <dt class="col-sm-3">Room type</dt>
+                    <dd class="col-sm-9">{{ room.room_type.description }}</dd>
+                {% endif %}
+            </dl>
+
+            <div class="d-flex gap-2">
+                {% if room.is_available %}
+                    <a href="{% url 'booking:create_booking' %}" class="btn btn-primary">Book this room</a>
+                {% endif %}
+                <a href="{% url 'booking:room_list' %}" class="btn btn-outline-secondary">Back to rooms</a>
+            </div>
+        </div>
+    </div>
+
+    {% if room.bookings.all %}
+        <h2 class="h5 mt-4">Existing bookings</h2>
+        <div class="table-responsive">
+            <table class="table table-sm table-striped align-middle bg-body">
+                <thead>
+                    <tr>
+                        <th scope="col">Check-in</th>
+                        <th scope="col">Check-out</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in room.bookings.all %}
+                        <tr>
+                            <td>{{ booking.start_date }}</td>
+                            <td>{{ booking.end_date }}</td>
+                            <td>{{ booking.get_status_display }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}
