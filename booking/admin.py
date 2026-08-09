@@ -18,10 +18,9 @@ class BookingAdmin(admin.ModelAdmin):
     list_display = (
         "id",
         "room",
-        # TODO: user
+        "user",
         "start_date",
         "end_date",
         "status"
     )
     list_filter = ("status",)
-adf
