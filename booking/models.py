@@ -1,3 +1,4 @@
+from django.contrib.auth.models import AbstractUser
 from django.db import models
 
 
@@ -38,6 +39,12 @@ class Booking(models.Model):
         on_delete=models.CASCADE,
         related_name="bookings"
     )
+    # my_user = models.ForeignKey(
+    #     MyUser,
+    #     on_delete=models.SET_NULL,
+    #     null=True,
+    #     related_name="my_users"
+    # )
     start_date = models.DateField()
     end_date = models.DateField()
     status = models.CharField(
