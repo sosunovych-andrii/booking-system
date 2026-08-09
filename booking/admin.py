@@ -24,3 +24,4 @@ class BookingAdmin(admin.ModelAdmin):
         "status"
     )
     list_filter = ("status",)
+adf
